@@ -1,0 +1,267 @@
+:root {
+    --cucuta-red: #CE1126;
+    --cucuta-black: #000000;
+    --hud-bg: rgba(0, 0, 0, 0.6);
+    --hud-border: rgba(255, 255, 255, 0.2);
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+    color: white;
+    background-color: #050510;
+    /* Match scene bg */
+}
+
+/* Cinematic Loading Screen */
+#loading-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #2a2a2a 0%, #000000 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+#loading-screen h1 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, #fff, var(--cucuta-red));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px rgba(206, 17, 38, 0.5);
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #333;
+    border-top: 5px solid var(--cucuta-red);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+#start-btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    background: transparent;
+    color: white;
+    border: 2px solid var(--cucuta-red);
+    border-radius: 30px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(206, 17, 38, 0.2);
+}
+
+#start-btn:hover:not(:disabled) {
+    background: var(--cucuta-red);
+    box-shadow: 0 0 30px rgba(206, 17, 38, 0.6);
+    transform: scale(1.05);
+}
+
+#start-btn:disabled {
+    border-color: #555;
+    color: #555;
+    cursor: default;
+    box-shadow: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Game UI Layer */
+#game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Webcam Feed (Rear view mirror style?) */
+#webcam-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 200px;
+    height: 150px;
+    border: 2px solid var(--hud-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: black;
+    pointer-events: auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+#webcam-container canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    /* Mirror effect */
+}
+
+#label-container {
+    position: absolute;
+    top: 180px;
+    right: 20px;
+    background: var(--hud-bg);
+    padding: 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #0f0;
+    /* Matrix green for tech feel */
+    border-left: 3px solid var(--cucuta-red);
+}
+
+/* HUD bottom */
+#hud {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.hud-panel {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+    padding: 10px 30px;
+    border-bottom: 3px solid var(--cucuta-red);
+    text-align: center;
+}
+
+.hud-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+.hud-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-style: italic;
+    background: linear-gradient(90deg, #fff, #ccc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Speedometer specific styling */
+#speed {
+    color: var(--cucuta-red);
+}
+
+#controls-hint {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--hud-bg);
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: 1px solid var(--hud-border);
+    backdrop-filter: blur(5px);
+    font-size: 0.9rem;
+}
+
+/* Post-Game Screen */
+#game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 10, 10, 0.95);
+    padding: 60px;
+    border-radius: 2px;
+    text-align: center;
+    border-top: 4px solid var(--cucuta-red);
+    border-bottom: 4px solid var(--cucuta-red);
+    pointer-events: auto;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+}
+
+#result-title {
+    font-size: 3rem;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+    font-style: italic;
+}
+
+#game-over button {
+    margin-top: 30px;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: var(--cucuta-red);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: background 0.2s;
+}
+
+#game-over button:hover {
+    background: #ff1e3c;
+}
+
+/* Utility to ensure canvas is behind UI */
+canvas {
+    display: block;
+    outline: none;
+}
+
+#game-controls {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+#game-controls button {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 2px solid var(--cucuta-red);
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+#game-controls button:hover {
+    background: var(--cucuta-red);
+    transform: scale(1.05);
+}

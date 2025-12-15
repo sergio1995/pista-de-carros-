@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autopista 2D Realista</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import TensorFlow.js and Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+
+<body>
+    <div id="loading-screen">
+        <h1>AUTOPISTA 2D</h1>
+        <div class="loader"></div>
+        <button id="start-btn" disabled>Iniciar Motor</button>
+    </div>
+
+    <!-- 2D Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="game-ui" class="hidden">
+        <div id="webcam-container"></div>
+        <div id="label-container"></div>
+
+        <div id="controls-hint">
+            <p>🏁 Mueve tu mano IZQUIERDA o DERECHA para esquivar</p>
+        </div>
+
+        <div id="hud">
+            <div class="hud-panel">
+                <div class="hud-label">PUNTAJE</div>
+                <div id="score" class="hud-value">0</div>
+            </div>
+        </div>
+
+        <!-- In-Game Controls -->
+        <div id="game-controls">
+            <button id="pause-btn">⏸️ Pausa</button>
+            <button id="restart-game-btn">🔄 Reiniciar</button>
+        </div>
+    </div>
+
+    <div id="game-over" class="hidden">
+        <h1 id="result-title">Fin de la Carrera</h1>
+        <p id="result-message"></p>
+        <button id="retry-btn">🔄 Correr de nuevo</button>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
